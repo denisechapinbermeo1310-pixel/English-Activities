@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive English learning ecosystem aligned to the CEFR and Cambridge English qualification pathways.">
+<title>English Learning Ecosystem</title>
+<style>
+:root{--navy:#17324d;--blue:#2364aa;--teal:#16877b;--gold:#f0b544;--ink:#203040;--muted:#657587;--paper:#f4f7fb;--line:#dce5ee;--white:#fff;--red:#b94b4b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(115deg,#17324d,#2364aa);color:white;padding:26px 5vw 24px}
+.header-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand small{letter-spacing:.14em;text-transform:uppercase;color:#c9e3f5;font-weight:bold}.brand h1{margin:5px 0 2px;font-size:clamp(25px,4vw,38px)}.brand p{margin:0;color:#e1edf7}
+.pill{display:inline-block;border:1px solid #ffffff70;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:bold}
+main{max-width:1180px;margin:26px auto;padding:0 20px 50px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 5px 20px #17324d0a}
+h2{margin:0 0 12px;color:var(--navy);font-size:23px}h3{margin:0 0 8px;color:var(--navy)}
+.muted{color:var(--muted)}.small{font-size:13px}.hidden{display:none!important}
+label{display:block;font-weight:bold;font-size:14px;margin:0 0 6px}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:1px solid #cbd7e2;border-radius:9px;background:white;color:var(--ink)}
+button{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;font-size:14px}
+button:hover{filter:brightness(.94)}button.secondary{background:#eaf1f8;color:var(--navy);border:1px solid var(--line)}button.teal{background:var(--teal)}button:disabled{opacity:.45;cursor:not-allowed}
+.form-grid{display:grid;grid-template-columns:2fr 1fr auto;gap:14px;align-items:end}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.level-card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.level-card .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:bold}
+.level-card p{margin:0;color:var(--muted);font-size:13px;min-height:55px}
+.level-card button{margin-top:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#f3f7fb;border-radius:12px;padding:14px}.stat strong{font-size:25px;color:var(--navy);display:block}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#e6edf3;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);width:0}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.skill{border:1px solid var(--line);border-radius:12px;padding:14px}.skill b{display:block;margin-bottom:4px}.skill .score{font-size:22px;font-weight:bold;color:var(--teal)}
+.question{padding:16px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.question p{margin:0 0 10px;font-weight:bold}
+.option{display:flex;align-items:flex-start;gap:9px;margin:8px 0;font-weight:normal}.option input{width:auto;margin-top:4px}
+.feedback{padding:12px;border-radius:9px;margin-top:10px;font-size:14px}.good{background:#e8f6f1;color:#12634f}.needs{background:#fff3e4;color:#8b5814}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.notice{background:#fff8e8;border-left:4px solid var(--gold);padding:12px 14px;border-radius:7px;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}.header-inner{align-items:flex-start}}
+@media print{body{background:white}.no-print,header .pill,button{display:none!important}main{max-width:none;margin:0;padding:0}.panel{box-shadow:none;break-inside:avoid}.report-only{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="header-inner">
+  <div class="brand"><small>Interactive CEFR learning platform</small><h1>English Learning Ecosystem</h1><p>Learn · Practise · Solve · Progress</p></div>
+  <span class="pill">Pre-A1 to C2 · Cambridge pathway</span>
+ </div>
+</header>
+<main>
+<section class="panel" id="registration">
+ <h2>Student registration</h2>
+ <p class="muted">Enter the student's details to begin. Your progress is saved in this browser on this device.</p>
+ <div class="form-grid">
+  <div><label for="studentName">Full name</label><input id="studentName" placeholder="Enter student's full name" autocomplete="name"></div>
+  <div><label for="studentCode">Student code (optional)</label><input id="studentCode" placeholder="e.g. ELA-001"></div>
+  <button id="registerBtn">Start learning</button>
+ </div>
+ <p id="registrationMsg" class="small muted" aria-live="polite"></p>
+</section>
+
+<section class="panel hidden" id="dashboard">
+ <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+  <div><h2 id="welcome">Welcome!</h2><p class="muted">Choose a qualification pathway. Complete its practice activity and challenge to record a result.</p></div>
+  <button class="secondary no-print" id="editStudent">Change student</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="completedCount">0</strong><span>Pathways attempted</span></div>
+  <div class="stat"><strong id="averageScore">—</strong><span>Average score / 10</span></div>
+  <div class="stat"><strong id="currentName">Student</strong><span>Registered learner</span></div>
+ </div>
+ <div style="margin-top:18px"><h3>Overall progress</h3><div class="progress"><span id="overallProgress"></span></div></div>
+</section>
+
+<section class="panel hidden" id="pathways">
+ <h2>Learning pathways</h2>
+ <p class="muted">Select a pathway to practise the four core areas: Listening, Reading, Writing and Use of English. Speaking is included as a complementary competency.</p>
+ <div class="level-grid" id="levelGrid"></div>
+</section>
+
+<section class="panel hidden" id="activityPanel">
+ <button class="secondary no-print" id="backBtn">← Back to pathways</button>
+ <div style="margin-top:16px"><span class="pill" style="background:#eaf5f3;color:#126b60;border-color:#d0e8e3" id="levelTag">LEVEL</span><h2 id="activityTitle" style="margin-top:10px">Activity</h2><p id="activityIntro" class="muted"></p></div>
+ <div class="notice">This is a sample learning activity for the selected level. It is an original practice task, not an official Cambridge examination paper.</div>
+ <div id="activityContent"></div>
+ <div class="actions no-print"><button class="teal" id="submitActivity">Submit answers and calculate score</button><button class="secondary" id="resetActivity">Try again</button></div>
+ <div id="activityResult" aria-live="polite"></div>
+</section>
+
+<section class="panel hidden" id="reportPanel">
+ <h2>Student performance report</h2>
+ <p class="muted">The report summarises recorded pathway results and provides next-step recommendations.</p>
+ <div id="reportContent"></div>
+ <div class="actions no-print"><button id="downloadReport">Download / Save report as PDF</button><button class="secondary" id="refreshReport">Refresh report</button></div>
+ <p class="small muted no-print">Choose “Save as PDF” in your browser's print destination. For an EVA deployment, use the EVA's HTML/content resource and test whether it permits JavaScript and browser printing.</p>
+</section>
+
+<section class="panel hidden" id="teacherNote">
+ <h2>About this learning prototype</h2>
+ <p class="small muted">The current file is a working starter version with a sample activity for each pathway, browser-based progress storage and a printable report. It is not yet a complete item bank covering every Cambridge task type or a secure multi-user platform. For institution-wide use, connect it to an authenticated database or deploy it through a supported LMS/SCORM package.</p>
+</section>
+</main>
+<footer>English Learning Ecosystem · CEFR-informed learning prototype · Original practice content</footer>
+
+<script>
+const pathways = [
+ {id:"starters",name:"Pre-A1 Starters",stage:"Basic",cefr:"Pre-A1",desc:"Everyday words, familiar people and places, picture-based comprehension and simple instructions.",scenario:"You are helping a new student explore the school. Identify classroom objects and follow simple directions."},
+ {id:"movers",name:"A1 Movers",stage:"Basic",cefr:"A1",desc:"Descriptions, short conversations, familiar situations and simple connected sentences.",scenario:"A classmate has misplaced a school bag. Use clues and descriptions to identify where it might be."},
+ {id:"flyers",name:"A2 Flyers",stage:"Basic",cefr:"A2",desc:"Stories, everyday communication, short texts and more detailed descriptions.",scenario:"Plan a birthday celebration. Read messages, compare options and write a short invitation."},
+ {id:"key",name:"A2 Key (KET)",stage:"Intermediate",cefr:"A2",desc:"Practical everyday English, short texts, messages, listening for key information and basic language control.",scenario:"You are travelling to another city. Read a timetable and choose the best travel arrangement."},
+ {id:"pet",name:"B1 Preliminary (PET)",stage:"Intermediate",cefr:"B1",desc:"Independent communication, opinions, factual texts, emails, stories and contextual grammar.",scenario:"Your town wants to reduce plastic waste. Review information and write a proposal with practical actions."},
+ {id:"first",name:"B2 First (FCE)",stage:"Intermediate",cefr:"B2",desc:"Detailed comprehension, complex grammar, vocabulary, argumentation and extended writing.",scenario:"Your school is considering an international exchange. Compare evidence and recommend a plan."},
+ {id:"advanced",name:"C1 Advanced (CAE)",stage:"Advanced",cefr:"C1",desc:"Academic and professional communication, inference, precision and sophisticated written expression.",scenario:"A university committee must choose a research project. Evaluate competing evidence and justify a recommendation."},
+ {id:"proficiency",name:"C2 Proficiency",stage:"Advanced",cefr:"C2",desc:"Nuanced interpretation, idiomatic language, critical analysis and highly precise expression.",scenario:"An international panel requests a policy response to a complex global challenge. Synthesize evidence and defend a position."}
+];
+const sample = {
+ starters:[
+  {skill:"Listening",q:"You hear: “Put the red book on the desk.” What should you do?",opts:["Put a red book on the desk","Draw a red book","Open the window"],a:0,why:"The instruction asks you to place the red book on the desk."},
+  {skill:"Reading",q:"Read: “Mia has a small blue kite.” What colour is Mia's kite?",opts:["Green","Blue","Yellow"],a:1,why:"The text directly states that the kite is blue."},
+  {skill:"Use of English",q:"Choose the correct word: “This is ___ apple.”",opts:["a","an","the"],a:1,why:"Use “an” before a vowel sound in this sentence."}
+ ],
+ movers:[
+  {skill:"Listening",q:"You hear: “The library is next to the computer room.” Where is the library?",opts:["Beside the computer room","Behind the playground","Opposite the canteen"],a:0,why:"“Next to” means beside."},
+  {skill:"Reading",q:"“Leo usually walks to school, but today his father is driving him.” How is Leo going today?",opts:["By bus","On foot","By car"],a:2,why:"His father is driving him, so he is travelling by car."},
+  {skill:"Use of English",q:"Complete: “Yesterday we ___ football after school.”",opts:["play","played","playing"],a:1,why:"The past simple form of “play” is “played”."}
+ ],
+ flyers:[
+  {skill:"Listening",q:"You hear: “The party starts at half past three and finishes at six.” When does it start?",opts:["3:00","3:30","6:00"],a:1,why:"Half past three means 3:30."},
+  {skill:"Reading",q:"“Please bring a jacket because the weather may become cold in the evening.” What should you bring?",opts:["A jacket","A swimsuit","A camera"],a:0,why:"The notice recommends bringing a jacket."},
+  {skill:"Use of English",q:"Choose the correct form: “She has lived here ___ 2021.”",opts:["for","since","during"],a:1,why:"Use “since” with the starting point of a period."}
+ ],
+ key:[
+  {skill:"Listening",q:"A station announcement says: “The 10:15 service to Oxford will leave from platform six.” Which platform should passengers use?",opts:["Four","Five","Six"],a:2,why:"The announcement clearly gives platform six."},
+  {skill:"Reading",q:"“The museum is free on the first Sunday of each month.” When can visitors enter without paying?",opts:["Every Sunday","The first Sunday each month","The last Sunday each month"],a:1,why:"The condition is the first Sunday of each month."},
+  {skill:"Use of English",q:"Choose the correct option: “If it rains, we ___ the match indoors.”",opts:["move","will move","moved"],a:1,why:"The first conditional uses present simple in the if-clause and will + infinitive in the result."}
+ ],
+ pet:[
+  {skill:"Listening",q:"A speaker says: “I enjoyed the course, although I found the final project difficult.” What was difficult?",opts:["The first lesson","The final project","The course schedule"],a:1,why:"The speaker specifically identifies the final project as difficult."},
+  {skill:"Reading",q:"“The council will add cycle lanes to encourage residents to use bicycles instead of cars.” What is the purpose?",opts:["To increase car use","To encourage cycling","To close the roads"],a:1,why:"Cycle lanes are intended to encourage residents to cycle."},
+  {skill:"Use of English",q:"Choose the correct word: “The new recycling scheme has been very ___.”",opts:["success","successful","successfully"],a:1,why:"An adjective is needed after “has been very”."}
+ ],
+ first:[
+  {skill:"Listening",q:"A speaker says: “The proposal is ambitious; nevertheless, its long-term benefits justify the initial expense.” What is the speaker's position?",opts:["The proposal should be rejected","The initial expense is the only concern","The benefits outweigh the initial cost"],a:2,why:"“Nevertheless” introduces a contrast, and the speaker supports the proposal because of its long-term benefits."},
+  {skill:"Reading",q:"“While the report acknowledges limitations in the sample size, it maintains that the findings offer a valuable basis for further investigation.” What does the report suggest?",opts:["The findings are worthless","The findings are useful but not conclusive","The sample was exceptionally large"],a:1,why:"The report recognizes a limitation but still sees value in the findings."},
+  {skill:"Use of English",q:"Choose the best option: “Hardly ___ the presentation when the fire alarm sounded.”",opts:["we had begun","had we begun","we began"],a:1,why:"“Hardly” at the beginning requires inversion: auxiliary + subject + main verb."}
+ ],
+ advanced:[
+  {skill:"Listening",q:"A lecturer says: “The evidence is compelling, though its implications have been overstated by some commentators.” What is implied?",opts:["The evidence is entirely unreliable","Some interpretations go beyond what the evidence supports","All commentators agree"],a:1,why:"The lecturer accepts the evidence but criticizes exaggerated interpretations."},
+  {skill:"Reading",q:"“The initiative was not so much a rejection of established practice as an attempt to recalibrate it.” What does this mean?",opts:["It aimed to refine existing practice","It intended to eliminate all existing practice","It had no connection to existing practice"],a:0,why:"“Recalibrate” means adjust or refine rather than reject entirely."},
+  {skill:"Use of English",q:"Choose the most precise word: “The committee sought to ___ the discrepancy before publishing its findings.”",opts:["rectify","intensify","disperse"],a:0,why:"“Rectify” means correct or put right."}
+ ],
+ proficiency:[
+  {skill:"Listening",q:"A speaker remarks: “The policy's apparent coherence masks a series of unresolved tensions.” What is the speaker suggesting?",opts:["The policy is fully consistent","The policy seems consistent but contains unresolved conflicts","The policy has already resolved every issue"],a:1,why:"“Masks” indicates that underlying tensions are concealed by an appearance of coherence."},
+  {skill:"Reading",q:"“Far from being an incidental consideration, the ethical dimension is constitutive of the debate.” What does this imply?",opts:["Ethics are irrelevant","Ethics are fundamental to the debate","Ethics can be discussed later"],a:1,why:"“Constitutive” means forming an essential part of something."},
+  {skill:"Use of English",q:"Choose the best completion: “Were the findings ___ independently, the claim would carry greater weight.”",opts:["to be replicated","replicate","replicating"],a:0,why:"The inverted conditional “Were ... to be replicated” expresses a hypothetical condition."}
+ ]
+};
+let student=null, current=null, latestResult=null;
+const $=id=>document.getElementById(id);
+function show(id,on=true){$(id).classList.toggle("hidden",!on)}
+function loadStudent(){
+ const saved=localStorage.getItem("englishEcosystemStudent");
+ if(saved){try{student=JSON.parse(saved);renderDashboard()}catch(e){}}
+}
+function register(){
+ const name=$("studentName").value.trim();
+ if(name.length<3){$("registrationMsg").textContent="Please enter the student's full name.";return}
+ student={name,code:$("studentCode").value.trim(),results:student?.name===name?student.results||{}:{}};
+ localStorage.setItem("englishEcosystemStudent",JSON.stringify(student));
+ $("registrationMsg").textContent="Registration saved in this browser.";
+ renderDashboard();
+}
+function renderDashboard(){
+ show("registration",false);show("dashboard");show("pathways");show("reportPanel");show("teacherNote");
+ $("welcome").textContent="Welcome, "+student.name+"!";$("currentName").textContent=student.name;
+ renderStats();renderPaths();renderReport();
+}
+function renderStats(){
+ const results=Object.values(student.results||{}),n=results.length;
+ $("completedCount").textContent=n;
+ $("averageScore").textContent=n?(results.reduce((s,r)=>s+r.total,0)/n).toFixed(1):"—";
+ $("overallProgress").style.width=(n/pathways.length*100)+"%";
+}
+function renderPaths(){
+ $("levelGrid").innerHTML=pathways.map(p=>{
+ const r=student.results?.[p.id];
+ return `<article class="level-card"><span class="tag">${p.stage} · ${p.cefr}</span><h3>${p.name}</h3><p>${p.desc}</p>${r?`<div class="small"><b>Latest score: ${r.total.toFixed(1)}/10</b></div>`:`<div class="small muted">Not attempted yet</div>`}<button data-level="${p.id}">${r?"Practise again":"Open pathway"}</button></article>`;
+ }).join("");
+ document.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",()=>openActivity(b.dataset.level)));
+}
+function openActivity(id){
+ current=pathways.find(p=>p.id===id);latestResult=null;
+ $("levelTag").textContent=current.cefr+" · "+current.stage.toUpperCase();
+ $("activityTitle").textContent=current.name+" — Practice challenge";
+ $("activityIntro").textContent=current.scenario;
+ const qs=sample[id];
+ $("activityContent").innerHTML=qs.map((q,i)=>`<div class="question" data-q="${i}"><p>${i+1}. ${q.skill}: ${q.q}</p>${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}<div class="feedback hidden" id="fb${i}"></div></div>`).join("")+
+ `<div class="question"><p>Problem-solving challenge: ${current.scenario}</p><label for="pblAnswer">Write a short response explaining your solution (2–5 sentences).</label><textarea id="pblAnswer" rows="4" placeholder="My solution is..."></textarea><p class="small muted">Teacher review is recommended for open-ended writing. In this prototype, this response is recorded but not automatically graded.</p></div>`;
+ $("activityResult").innerHTML="";
+ show("activityPanel");$("activityPanel").scrollIntoView({behavior:"smooth"});
+}
+function submitActivity(){
+ const qs=sample[current.id];let correct=0,answered=0;
+ qs.forEach((q,i)=>{
+ const selected=document.querySelector(`input[name="q${i}"]:checked`);
+ const fb=$("fb"+i);fb.classList.remove("hidden","good","needs");
+ if(selected){answered++;const ok=Number(selected.value)===q.a;if(ok)correct++;fb.classList.add(ok?"good":"needs");fb.textContent=(ok?"Correct. ":"Review this answer. ")+q.why}
+ else{fb.classList.add("needs");fb.textContent="Not answered. "+q.why}
+ });
+ const total=correct/qs.length*10;
+ const response=$("pblAnswer").value.trim();
+ const writingScore=response.length>=80?8:response.length>=30?6:response.length>0?4:0;
+ const result={total,correct,items:qs.length,writingScore,date:new Date().toLocaleDateString(),pbl:response};
+ student.results=student.results||{};student.results[current.id]=result;
+ localStorage.setItem("englishEcosystemStudent",JSON.stringify(student));
+ latestResult=result;renderStats();renderPaths();renderReport();
+ const feedback=total>=8?"You demonstrated strong understanding of this sample activity.":total>=6?"You are developing the target skills. Review the explanations and practise again.":"Review the explanations and revisit the key language before trying again.";
+ $("activityResult").innerHTML=`<div class="feedback ${total>=7?"good":"needs"}"><b>Practice score: ${total.toFixed(1)}/10 (${correct}/${qs.length} correct)</b><br>${feedback}<br><br><b>Next step:</b> ${recommendation(current.id,total)}</div>`;
+}
+function recommendation(id,score){
+ if(score>=8)return "Move on to a more challenging task in this pathway and apply the language in a new scenario.";
+ if(score>=6)return "Review the explanations, practise the vocabulary and grammar from this activity, then attempt a new task.";
+ return "Revisit foundational vocabulary and structures for this level with guided practice before retaking the activity.";
+}
+function renderReport(){
+ if(!student)return;
+ const results=Object.entries(student.results||{});
+ const avg=results.length?results.reduce((s,[,r])=>s+r.total,0)/results.length:0;
+ $("reportContent").innerHTML=`<div style="border-bottom:2px solid #17324d;padding-bottom:12px;margin-bottom:14px"><h3>English Learning Ecosystem — Individual Report</h3><b>Student:</b> ${esc(student.name)}<br><b>Student code:</b> ${esc(student.code||"Not provided")}<br><b>Report date:</b> ${new Date().toLocaleDateString()}<br><b>Average recorded score:</b> ${results.length?avg.toFixed(1)+"/10":"No results recorded"}</div>`+
+ (results.length?`<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;border-bottom:1px solid #ccd;padding:8px">Pathway</th><th style="text-align:left;border-bottom:1px solid #ccd;padding:8px">CEFR</th><th style="text-align:left;border-bottom:1px solid #ccd;padding:8px">Score / 10</th><th style="text-align:left;border-bottom:1px solid #ccd;padding:8px">Date</th></tr></thead><tbody>${results.map(([id,r])=>{let p=pathways.find(x=>x.id===id);return `<tr><td style="padding:8px;border-bottom:1px solid #eee">${p.name}</td><td style="padding:8px;border-bottom:1px solid #eee">${p.cefr}</td><td style="padding:8px;border-bottom:1px solid #eee">${r.total.toFixed(1)}</td><td style="padding:8px;border-bottom:1px solid #eee">${r.date}</td></tr>`}).join("")}</tbody></table>`:`<p class="muted">Complete a pathway activity to populate this report.</p>`)+
+ `<h3 style="margin-top:20px">Competency coverage</h3><p class="small">This prototype samples Listening, Reading and Use of English through selected-response questions. Writing is collected as an open response for teacher review. Speaking and full listening audio tasks require additional content and assessment integration.</p>`+
+ `<h3>Learning recommendations</h3><ul>${results.map(([id,r])=>`<li><b>${pathways.find(x=>x.id===id).name}:</b> ${recommendation(id,r.total)} Score: ${r.total.toFixed(1)}/10.</li>`).join("")||"<li>Begin with the diagnostic and first pathway activity.</li>"}</ul><p class="small muted">Assessment scores are internal practice scores, not official Cambridge English results or CEFR certification.</p>`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("registerBtn").addEventListener("click",register);
+$("studentName").addEventListener("keydown",e=>{if(e.key==="Enter")register()});
+$("editStudent").addEventListener("click",()=>{show("registration");$("studentName").value=student.name;$("studentCode").value=student.code||"";$("registrationMsg").textContent="Update the details and start again.";});
+$("backBtn").addEventListener("click",()=>{show("activityPanel",false);$("pathways").scrollIntoView({behavior:"smooth"})});
+$("submitActivity").addEventListener("click",submitActivity);
+$("resetActivity").addEventListener("click",()=>openActivity(current.id));
+$("downloadReport").addEventListener("click",()=>{renderReport();window.print()});
+$("refreshReport").addEventListener("click",renderReport);
+loadStudent();
+</script>
+</body>
+</html>
